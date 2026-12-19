@@ -1,9 +1,10 @@
 
-const API = 'http://localhost:5000/tasks';
-const ACTIVITY_API = 'http://localhost:5000/activities';
-const SUBTASK_API = 'http://localhost:5000/subtasks';
-const ATTACHMENT_API = 'http://localhost:5000/attachments';
+const API_BASE = 'https://taskflow-qwcl.onrender.com';
 
+const API = `${API_BASE}/tasks`;
+const ACTIVITY_API = `${API_BASE}/activities`;
+const SUBTASK_API = `${API_BASE}/subtasks`;
+const ATTACHMENT_API = `${API_BASE}/attachments`;
 let tasks = [];
 let editingId = null;
 let calendarDate = new Date();
@@ -1237,7 +1238,7 @@ async function deleteComment(commentId) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/comments/${commentId}`,
+            `${API_BASE}/comments/${commentId}`,
             {
                 method: 'DELETE'
             }
