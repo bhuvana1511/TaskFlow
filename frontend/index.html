@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="logo">TaskFlow</div>
+        <div class="topbar-right">
+            <span>My Workspace</span>
+            <button id="profileToggle" class="profile-toggle" type="button">👤 My Profile</button>
+            <button id="themeToggle" class="theme-toggle" type="button">🌙 Dark Mode</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+            <div>
+                <h1>Welcome to TaskFlow 👋</h1>
+                <p>Organize your work and get things done.</p>
+            </div>
+            <button class="primary-btn" id="addTaskBtn" type="button">+ Add Task</button>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>To Do</h3>
+                <p id="todoTasks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <p id="progressTasks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p id="completedTasks">0</p>
+            </div>
+            <div class="stat-card overdue-stat">
+                <h3>Overdue</h3>
+                <p id="overdueTasks">0</p>
+            </div>
+        </section>
+
+        <!-- COMPLETION PROGRESS -->
+        <section class="completion-section">
+            <div class="completion-heading">
+                <div>
+                    <h2>Task Completion Progress</h2>
+                    <p>Track how much of your work is completed.</p>
+                </div>
+                <div class="completion-percentage" id="completionPercentage">0%</div>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="completionBar"></div>
+            </div>
+            <div class="progress-details">
+                <span id="completionText">0 of 0 tasks completed</span>
+                <span id="remainingText">0 remaining</span>
+            </div>
+        </section>
+
+        <!-- ANALYTICS DASHBOARD -->
+        <section class="analytics-section">
+            <div class="analytics-header">
+                <div>
+                    <h2>Analytics Dashboard 📊</h2>
+                    <p>Understand your productivity and task performance.</p>
+                </div>
+                <button type="button" id="refreshAnalytics" class="secondary-btn">
+                    ↻ Refresh Analytics
+                </button>
+            </div>
+
+            <div class="analytics-stats">
+                <div class="analytics-card">
+                    <span>Total Tasks</span>
+                    <h3 id="analyticsTotal">0</h3>
+                    <small>All your tasks</small>
+                </div>
+                <div class="analytics-card">
+                    <span>Completed Tasks</span>
+                    <h3 id="analyticsCompleted">0</h3>
+                    <small>Successfully finished</small>
+                </div>
+                <div class="analytics-card">
+                    <span>Pending Tasks</span>
+                    <h3 id="analyticsPending">0</h3>
+                    <small>Work remaining</small>
+                </div>
+                <div class="analytics-card">
+                    <span>Overdue Tasks</span>
+                    <h3 id="analyticsOverdue">0</h3>
+                    <small>Past their deadlines</small>
+                </div>
+            </div>
+
+            <div class="analytics-panel">
+                <div class="analytics-panel-heading">
+                    <div>
+                        <h3>Overall Completion Rate</h3>
+                        <p>Your completed tasks compared with all tasks.</p>
+                    </div>
+                    <strong id="analyticsCompletionRate">0%</strong>
+                </div>
+                <div class="analytics-progress-track">
+                    <div class="analytics-progress-fill" id="analyticsCompletionBar"></div>
+                </div>
+            </div>
+
+            <div class="analytics-charts">
+                <div class="analytics-panel">
+                    <h3>Task Status Distribution</h3>
+                    <p class="analytics-subtitle">Breakdown of your current tasks.</p>
+                    <div class="analytics-chart" id="statusChart"></div>
+                </div>
+                <div class="analytics-panel">
+                    <h3>Priority Distribution</h3>
+                    <p class="analytics-subtitle">Tasks grouped by priority.</p>
+                    <div class="analytics-chart" id="priorityChart"></div>
+                </div>
+            </div>
+
+            <div class="analytics-panel weekly-panel">
+                <h3>Weekly Task Activity</h3>
+                <p class="analytics-subtitle">Tasks created during the last seven days.</p>
+                <div class="weekly-chart" id="weeklyChart"></div>
+            </div>
+
+            <div class="analytics-insight">
+                <div class="insight-icon">💡</div>
+                <div>
+                    <h3>Productivity Insight</h3>
+                    <p id="productivityInsight">
+                        Your productivity insights will appear here.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+        <section class="toolbar">
+            <input type="text" id="searchInput" placeholder="Search tasks...">
+            <select id="filterPriority">
+                <option value="All">All Priorities</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="calendar-section">
+            <div class="calendar-header">
+                <h2>Task Calendar</h2>
+                <div class="calendar-controls">
+                    <button id="prevMonth" type="button">❮</button>
+                    <h3 id="calendarMonth"></h3>
+                    <button id="nextMonth" type="button">❯</button>
+                </div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <!-- TASK BOARD -->
+        <section class="board">
+            <div class="column" data-status="To Do">
+                <div class="column-header">
+                    <h2>To Do</h2>
+                    <span id="todoCount">0</span>
+                </div>
+                <div class="task-list" id="todoList"></div>
+            </div>
+
+            <div class="column" data-status="In Progress">
+                <div class="column-header">
+                    <h2>In Progress</h2>
+                    <span id="progressCount">0</span>
+                </div>
+                <div class="task-list" id="progressList"></div>
+            </div>
+
+            <div class="column" data-status="Completed">
+                <div class="column-header">
+                    <h2>Completed</h2>
+                    <span id="completedCount">0</span>
+                </div>
+                <div class="task-list" id="completedList"></div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY HISTORY -->
+        <section class="activity-section">
+            <div class="activity-header">
+                <div>
+                    <h2>Activity History</h2>
+                    <p>Keep track of everything happening in TaskFlow.</p>
+                </div>
+                <button type="button" id="clearActivityBtn" class="secondary-btn">
+                    Clear History
+                </button>
+            </div>
+            <div class="activity-list" id="activityList">
+                <p class="empty-message">No activities yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ADD / EDIT TASK MODAL -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="formTitle">Add New Task</h2>
+                <button type="button" id="closeModal" class="close-btn">×</button>
+            </div>
+
+            <form id="taskForm">
+                <label for="title">Task Title</label>
+                <input type="text" id="title" placeholder="Enter task title" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" placeholder="Enter task description"></textarea>
+
+                <label for="priority">Priority</label>
+                <select id="priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+                <label for="status">Status</label>
+                <select id="status">
+                    <option value="To Do">To Do</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate">
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
+                    <button type="submit" class="primary-btn" id="saveTaskBtn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- USER PROFILE MODAL -->
+    <div class="modal profile-modal" id="profileModal">
+        <div class="modal-content profile-content">
+            <div class="modal-header">
+                <h2>My Profile</h2>
+                <button type="button" id="closeProfile" class="close-btn">×</button>
+            </div>
+
+            <form id="profileForm">
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar" id="profileAvatar">👤</div>
+                    <label for="profilePhoto" class="photo-upload-label">
+                        Change Profile Photo
+                    </label>
+                    <input type="file" id="profilePhoto"
+                        accept="image/png,image/jpeg,image/webp" hidden>
+                    <button type="button" id="removePhoto" class="remove-photo-btn">
+                        Remove Photo
+                    </button>
+                </div>
+
+                <label for="profileName">Full Name</label>
+                <input type="text" id="profileName"
+                    placeholder="Enter your full name" maxlength="80" required>
+
+                <label for="profileEmail">Email Address</label>
+                <input type="email" id="profileEmail"
+                    placeholder="Enter your email" maxlength="120">
+
+                <label for="profileJob">Job Title</label>
+                <input type="text" id="profileJob"
+                    placeholder="Example: Student, Developer, Designer" maxlength="80">
+
+                <label for="profilePhone">Phone Number</label>
+                <input type="tel" id="profilePhone"
+                    placeholder="Enter your phone number" maxlength="20">
+
+                <label for="profileBio">About Me</label>
+                <textarea id="profileBio"
+                    placeholder="Write a short introduction about yourself"
+                    maxlength="300"></textarea>
+
+                <div class="profile-summary">
+                    <h3>My Task Summary</h3>
+                    <div class="profile-summary-grid">
+                        <div>
+                            <strong id="profileTotal">0</strong>
+                            <span>Total</span>
+                        </div>
+                        <div>
+                            <strong id="profileCompleted">0</strong>
+                            <span>Completed</span>
+                        </div>
+                        <div>
+                            <strong id="profilePending">0</strong>
+                            <span>Pending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelProfile" class="secondary-btn">
+                        Cancel
+                    </button>
+                    <button type="submit" class="primary-btn">Save Profile</button>
+                </div>
+                <p id="profileMessage" class="profile-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- TASK COMMENTS MODAL -->
+    <div class="modal comments-modal" id="commentsModal">
+        <div class="modal-content comments-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Task Comments</h2>
+                    <p id="commentsTaskTitle">Comments for this task</p>
+                </div>
+                <button type="button" id="closeComments" class="close-btn">×</button>
+            </div>
+
+            <div class="comments-list" id="commentsList">
+                <p class="empty-message">No comments yet. Be the first to comment!</p>
+            </div>
+
+            <form id="commentForm">
+                <label for="commentInput">Write a comment</label>
+                <textarea id="commentInput"
+                    placeholder="Share your thoughts about this task..."
+                    maxlength="1000" rows="4" required></textarea>
+
+                <div class="comments-form-footer">
+                    <span id="commentCharCount">0 / 1000</span>
+                    <button type="submit" id="addCommentBtn" class="primary-btn">
+                        + Add Comment
+                    </button>
+                </div>
+                <p id="commentMessage" class="profile-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- TASK SUBTASKS & CHECKLIST MODAL -->
+    <div class="modal subtasks-modal" id="subtasksModal">
+        <div class="modal-content subtasks-content">
+            <div class="modal-header">
+                <div>
+                    <h2>Task Checklist ☑️</h2>
+                    <p id="subtasksTaskTitle">Manage your subtasks</p>
+                </div>
+                <button type="button" id="closeSubtasks" class="close-btn">×</button>
+            </div>
+
+            <div class="subtasks-progress-section">
+                <div class="subtasks-progress-heading">
+                    <strong>Checklist Progress</strong>
+                    <span id="subtasksProgressText">0 / 0 completed</span>
+                </div>
+                <div class="subtasks-progress-track">
+                    <div class="subtasks-progress-fill" id="subtasksProgressBar"></div>
+                </div>
+            </div>
+
+            <form id="subtaskForm" class="subtask-form">
+                <input type="text" id="subtaskInput"
+                    placeholder="Enter a checklist item..."
+                    maxlength="255" required>
+                <button type="submit" id="addSubtaskBtn" class="primary-btn">
+                    + Add
+                </button>
+            </form>
+
+            <div class="subtasks-list" id="subtasksList">
+                <p class="empty-message">
+                    No checklist items yet. Add your first subtask!
+                </p>
+            </div>
+
+            <p id="subtaskMessage" class="profile-message"></p>
+
+            <div class="modal-actions">
+                <button type="button" id="closeSubtasksBottom" class="secondary-btn">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILE ATTACHMENTS MODAL -->
+    <div class="modal attachments-modal" id="attachmentsModal">
+        <div class="modal-content attachments-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>📎 Task Attachments</h2>
+                    <p id="attachmentsTaskTitle">Files attached to this task</p>
+                </div>
+                <button type="button" id="closeAttachments" class="close-btn">×</button>
+            </div>
+
+            <!-- UPLOAD AREA -->
+            <div class="attachment-upload-section">
+
+                <div class="attachment-drop-zone" id="attachmentDropZone"
+                    role="button" tabindex="0"
+                    aria-label="Choose files or drag files here">
+
+                    <div class="attachment-upload-icon">☁️</div>
+
+                    <h3>Drag and drop your files here</h3>
+
+                    <p>or click below to browse your computer</p>
+
+                    <button type="button" id="attachmentBrowseBtn"
+                        class="primary-btn">
+                        📁 Choose Files
+                    </button>
+
+                    <input
+                        type="file"
+                        id="attachmentInput"
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.png,.jpg,.jpeg,.gif,.webp"
+                        hidden
+                    >
+                </div>
+
+                <p class="attachment-help">
+                    Supported: PDF, Word, Excel, PowerPoint, CSV, TXT and images.
+                    Maximum file size: 10 MB.
+                </p>
+
+                <p id="attachmentMessage" class="profile-message"></p>
+
+            </div>
+
+            <!-- ATTACHMENT HEADING -->
+            <div class="attachments-list-heading">
+                <h3>Uploaded Files</h3>
+                <span id="attachmentCount">0 files</span>
+            </div>
+
+            <!-- ATTACHMENT LIST -->
+            <div class="attachments-list" id="attachmentList">
+                <p class="empty-message">
+                    No attachments yet. Upload your first file!
+                </p>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="closeAttachmentsBottom"
+                    class="secondary-btn">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
